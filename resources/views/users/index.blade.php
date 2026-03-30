@@ -7,7 +7,7 @@
     <!-- En-tête -->
     <div>
         <h1 class="text-4xl font-bold text-gray-900 flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-6 h-6 bg-indigo-100 text-indigo-800 rounded text-xs font-bold">👥</span> Utilisateurs
+            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i class="ph-duotone ph-users text-2xl"></i></div> Utilisateurs
         </h1>
         <p class="text-gray-600 mt-2">Gérez les utilisateurs et leurs rôles dans le système</p>
     </div>

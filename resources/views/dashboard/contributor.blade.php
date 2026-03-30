@@ -7,7 +7,7 @@
     <!-- En-tête -->
     <div class="mb-8">
         <h1 class="text-4xl font-bold text-gray-900 flex items-center gap-3">
-            <span class="inline-flex items-center justify-center px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-bold">Contributeur</span> Dashboard Contributeur
+            <span class="inline-flex items-center justify-center px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-bold"><i class="ph-bold ph-pencil text-sm"></i> Contributeur</span> Dashboard Contributeur
         </h1>
         <p class="text-gray-600 mt-2">Bienvenue {{ auth()->user()->name }}, gérez vos documents</p>
     </div>
@@ -17,18 +17,18 @@
         <x-stat-card 
             title="Mes Documents" 
             :value="$stats['myDocuments']" 
-            icon="📄"
+            icon=""
             color="indigo" />
         <x-stat-card 
             title="Documents Archivés" 
             :value="$stats['myDocumentsArchived']" 
-            icon="📦"
+            icon=""
             color="orange" />
         <div class="bg-white rounded-lg shadow p-6">
             <div class="text-center">
                 <p class="text-gray-600 text-sm font-medium">Action Rapide</p>
-                <a href="{{ route('documents.create') }}" class="mt-3 inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-semibold">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-indigo-600 rounded text-xs font-bold mr-1">+</span>Nouveau Document
+                <a href="{{ route('documents.create') }}" class="mt-3 inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-semibold">
+                    <i class="ph-bold ph-plus text-lg"></i>Nouveau Document
                 </a>
             </div>
         </div>
@@ -40,7 +40,7 @@
         <div class="lg:col-span-2">
             <div class="bg-white rounded-lg shadow p-6">
                 <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-xl font-semibold text-gray-900"><span class="inline-flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-700 rounded text-xs font-bold mr-2">📚</span>Mes Documents Récents</h2>
+                    <h2 class="text-xl font-semibold text-gray-900 flex items-center gap-2"><i class="ph-bold ph-book-bookmark text-indigo-600"></i>Mes Documents Récents</h2>
                     <a href="{{ route('documents.index') }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
                         Tous les documents →
                     </a>
@@ -56,14 +56,14 @@
                                     </a>
                                     <div class="flex gap-2 mt-1 text-xs text-gray-500">
                                         @if($document->category)
-                                            <span><span class="inline-flex items-center justify-center w-4 h-4 bg-amber-100 text-amber-700 rounded text-xs font-bold mr-1">📁</span>{{ $document->category->name }}</span>
+                                            <span class="flex items-center gap-1"><i class="ph-bold ph-folder text-amber-600"></i>{{ $document->category->name }}</span>
                                         @endif
-                                        <span><span class="inline-flex items-center justify-center w-4 h-4 bg-gray-200 text-gray-700 rounded text-xs font-bold mr-1">🕐</span>{{ $document->created_at->diffForHumans() }}</span>
+                                        <span class="flex items-center gap-1"><i class="ph-bold ph-clock text-gray-600"></i>{{ $document->created_at->diffForHumans() }}</span>
                                     </div>
                                 </div>
                                 <div class="ml-3 text-right text-sm">
-                                    <p class="font-semibold text-gray-700"><span class="inline-flex items-center justify-center w-4 h-4 bg-green-100 text-green-700 rounded text-xs font-bold mr-1">👁️</span>{{ $document->view_count }}</p>
-                                    <p class="text-gray-500"><span class="inline-flex items-center justify-center w-4 h-4 bg-blue-100 text-blue-700 rounded text-xs font-bold mr-1">⬇️</span>{{ $document->download_count }}</p>
+                                    <p class="font-semibold text-gray-700 flex items-center justify-end gap-1"><i class="ph-bold ph-eye text-green-600"></i>{{ $document->view_count }}</p>
+                                    <p class="text-gray-500 flex items-center justify-end gap-1"><i class="ph-bold ph-download-simple text-blue-600"></i>{{ $document->download_count }}</p>
                                 </div>
                             </div>
                         @endforeach
@@ -72,8 +72,8 @@
                     <x-empty-state 
                         title="Aucun document créé"
                         message="Commencez à archiver vos documents">
-                        <a href="{{ route('documents.create') }}" class="mt-4 inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
-                            Créer mon premier document
+                        <a href="{{ route('documents.create') }}" class="mt-4 inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
+                            <i class="ph-bold ph-plus"></i>Créer mon premier document
                         </a>
                     </x-empty-state>
                 @endif
@@ -82,7 +82,7 @@
 
         <!-- Document le plus téléchargé -->
         <div class="bg-white rounded-lg shadow p-6 h-fit">
-            <h2 class="text-xl font-semibold text-gray-900 mb-4"><span class="inline-flex items-center justify-center w-5 h-5 bg-blue-100 text-blue-700 rounded text-xs font-bold mr-2">⬇️</span>Top 5 Téléchargés</h2>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4"><span class="inline-flex items-center justify-center w-5 h-5 bg-blue-100 text-blue-700 rounded text-xs font-bold mr-2"></span>Top 5 Téléchargés</h2>
 
             @if($stats['mostDownloaded']->count() > 0)
                 <div class="space-y-2">
@@ -105,7 +105,7 @@
     <!-- Historique d'accès -->
     <div class="bg-white rounded-lg shadow p-6">
         <h2 class="text-xl font-semibold text-gray-900 mb-6">
-            <span class="inline-flex items-center justify-center w-5 h-5 bg-purple-100 text-purple-700 rounded text-xs font-bold mr-2">📊</span>Accès à Mes Documents
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-purple-100 text-purple-700 rounded text-xs font-bold mr-2"></span>Accès à Mes Documents
         </h2>
 
         @if($stats['recentAccess']->count() > 0)

@@ -7,7 +7,7 @@
     <!-- En-tête -->
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <span></span> Gérer les Rôles
+            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i class="ph-bold ph-users text-xl"></i></div> Gérer les Rôles
         </h1>
         <p class="text-gray-600 mt-2">{{ $user->name }} ({{ $user->email }})</p>
     </div>
@@ -20,8 +20,8 @@
 
             <!-- Sélection des rôles -->
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-4">
-                    <span class="inline-flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-800 rounded text-xs font-bold mr-1">👥</span>Sélectionnez les Rôles pour cet Utilisateur
+                <label class="block text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
+                    <i class="ph-bold ph-users text-indigo-600"></i>Sélectionnez les Rôles pour cet Utilisateur
                 </label>
                 <div class="space-y-3">
                     @foreach($roles as $role)
@@ -44,10 +44,10 @@
 
             <!-- Résumé des permissions -->
             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <h3 class="font-semibold text-blue-900 mb-3"><span class="inline-flex items-center justify-center w-4 h-4 bg-blue-900 text-blue-100 rounded text-xs font-bold mr-1">i</span>Résumé des Permissions par Rôle</h3>
+                <h3 class="font-semibold text-blue-900 mb-3 flex items-center gap-2"><i class="ph-bold ph-info text-blue-600"></i>Résumé des Permissions par Rôle</h3>
                 <div class="space-y-3 text-sm text-blue-800">
                     <div>
-                        <p class="font-medium"><span class="inline-flex items-center justify-center w-5 h-5 bg-red-900 text-red-100 rounded text-xs font-bold mr-1">🔐</span>Administrateur:</p>
+                        <p class="font-medium flex items-center gap-2"><i class="ph-bold ph-user-admin text-red-600"></i>Administrateur:</p>
                         <ul class="list-disc list-inside text-xs mt-1 text-blue-700">
                             <li>Accès complet au système</li>
                             <li>Gestion des utilisateurs et rôles</li>
@@ -57,7 +57,7 @@
                         </ul>
                     </div>
                     <div>
-                        <p class="font-medium"><span class="inline-flex items-center justify-center w-5 h-5 bg-purple-900 text-purple-100 rounded text-xs font-bold mr-1">✏️</span>Contributeur:</p>
+                        <p class="font-medium flex items-center gap-2"><i class="ph-bold ph-pencil text-purple-600"></i>Contributeur:</p>
                         <ul class="list-disc list-inside text-xs mt-1 text-blue-700">
                             <li>Créer ses propres documents</li>
                             <li>Modifier et supprimer ses documents</li>
@@ -66,7 +66,7 @@
                         </ul>
                     </div>
                     <div>
-                        <p class="font-medium"><span class="inline-flex items-center justify-center w-5 h-5 bg-blue-900 text-blue-100 rounded text-xs font-bold mr-1">👁️</span>Lecteur:</p>
+                        <p class="font-medium flex items-center gap-2"><i class="ph-bold ph-eye text-blue-600"></i>Lecteur:</p>
                         <ul class="list-disc list-inside text-xs mt-1 text-blue-700">
                             <li>Consulter les documents publiés</li>
                             <li>Télécharger les documents</li>

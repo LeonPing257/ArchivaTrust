@@ -3,11 +3,12 @@
 @section('title', $document->title)
 
 @section('content')
+
 <div class="space-y-8">
     <!-- En-tête avec breadcrumb -->
     <div>
         <nav class="flex gap-2 text-sm text-gray-600 mb-4">
-            <a href="{{ route('documents.index') }}" class="hover:text-indigo-600">Tous les documents</a>
+            <a href="{{ route('documents.index') }}" class="hover:text-indigo-600 flex items-center gap-1"><i class="ph-duotone ph-files text-base"></i>Tous les documents</a>
             <span>/</span>
             @if($document->category)
                 <a href="{{ route('categories.show', $document->category) }}" class="hover:text-indigo-600">{{ $document->category->name }}</a>
@@ -24,12 +25,12 @@
             <div class="flex gap-2">
                 @if(auth()->user()->can('download', $document))
                     <a href="{{ route('documents.download', $document) }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold flex items-center gap-2">
-                        <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-blue-600 rounded text-xs font-bold">↓</span> Télécharger
+                        <i class="ph-bold ph-download-simple text-lg"></i> Télécharger
                     </a>
                 @endif
                 @if(auth()->user()->can('update', $document))
                     <a href="{{ route('documents.edit', $document) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition font-semibold flex items-center gap-2">
-                        <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-yellow-500 rounded text-xs font-bold">✏️</span> Éditer
+                        <i class="ph-bold ph-pencil text-lg"></i> Éditer
                     </a>
                 @endif
             </div>
@@ -42,15 +43,15 @@
         <div class="lg:col-span-2">
             <!-- Aperçu PDF/Image -->
             <div class="bg-white rounded-lg shadow p-6 mb-6">
-                <h2 class="text-xl font-semibold text-gray-900 mb-4"><span class="inline-flex items-center justify-center w-5 h-5 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-2">📋</span>Aperçu</h2>
+                <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2"><i class="ph-bold ph-eye text-indigo-600"></i>Aperçu</h2>
                 
                 @if(in_array($document->file_type, ['pdf', 'jpg', 'jpeg', 'png', 'gif']))
                     <div class="bg-gray-100 rounded-lg p-4 text-center">
                         @if($document->file_type === 'pdf')
                             <p class="text-gray-600 py-12">
-                                📄 Document PDF<br>
-                                <a href="{{ route('documents.preview', $document) }}" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm mt-2 inline-block">
-                                    Voir l'aperçu complet
+                                <i class="ph-duotone ph-file-pdf text-4xl text-red-500 mx-auto block mb-2"></i>Document PDF<br>
+                                <a href="{{ route('documents.preview', $document) }}" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm mt-2 inline-flex items-center gap-1">
+                                    <i class="ph-duotone ph-eye"></i>Voir l'aperçu complet
                                 </a>
                             </p>
                         @else
@@ -59,7 +60,7 @@
                     </div>
                 @else
                     <div class="bg-gray-100 rounded-lg p-8 text-center text-gray-600">
-                        <p class="text-4xl mb-3">📎</p>
+                        <p class="text-4xl mb-3"><i class="ph-duotone ph-paperclip text-gray-400"></i></p>
                         <p class="font-medium">{{ strtoupper($document->file_type) }}</p>
                         <p class="text-sm mt-2">Aperçu non disponible pour ce type de fichier</p>
                     </div>
@@ -68,8 +69,8 @@
 
             <!-- Métadonnées du document -->
             <div class="bg-white rounded-lg shadow p-6">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-4">
-                    <span class="inline-flex items-center justify-center w-5 h-5 bg-blue-100 text-blue-700 rounded text-xs font-bold mr-2">i</span>
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="ph-bold ph-info text-blue-600"></i>
                     Détails
                 </h2>
                 
@@ -77,7 +78,7 @@
                     <!-- Colonne 1 -->
                     <div class="space-y-4">
                         <div class="border-b pb-4">
-                            <p class="text-sm text-gray-600"><span class="inline-flex items-center justify-center w-4 h-4 bg-amber-100 text-amber-700 rounded text-xs font-bold mr-1">📂</span> Catégorie</p>
+                            <p class="text-sm text-gray-600 flex items-center gap-1"><i class="ph-bold ph-folder text-amber-600"></i>Catégorie</p>
                             @if($document->category)
                                 <a href="{{ route('categories.show', $document->category) }}" class="text-indigo-600 hover:text-indigo-800 font-semibold">
                                     {{ $document->category->name }}
@@ -88,7 +89,7 @@
                         </div>
 
                         <div class="border-b pb-4">
-                            <p class="text-sm text-gray-600">👤 Auteur</p>
+                            <p class="text-sm text-gray-600 flex items-center gap-1"><i class="ph-bold ph-user text-gray-600"></i>Auteur</p>
                             <a href="{{ route('users.show', $document->user) }}" class="text-indigo-600 hover:text-indigo-800 font-semibold">
                                 {{ $document->user->name }}
                             </a>
@@ -96,7 +97,7 @@
                         </div>
 
                         <div class="border-b pb-4">
-                            <p class="text-sm text-gray-600"><span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">📅</span> Créé</p>
+                            <p class="text-sm text-gray-600 flex items-center gap-1"><i class="ph-bold ph-calendar text-gray-600"></i>Créé</p>
                             <p class="font-semibold text-gray-900">{{ $document->created_at->format('d/m/Y à H:i') }}</p>
                         </div>
                     </div>

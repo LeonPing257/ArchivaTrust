@@ -53,7 +53,7 @@
             <!-- Documents Récents -->
             <div class="lg:col-span-2">
                 <div class="bg-white rounded-lg shadow p-6">
-                    <h2 class="text-xl font-bold mb-4">📄 Documents Récents</h2>
+                    <h2 class="text-xl font-bold mb-4"> Documents Récents</h2>
                     <div class="space-y-4">
                         @forelse($recent_documents ?? [] as $doc)
                             <div class="flex items-center justify-between border-b pb-4">

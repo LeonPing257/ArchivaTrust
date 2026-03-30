@@ -8,13 +8,13 @@
     <div class="flex justify-between items-start gap-6">
         <div>
             <h1 class="text-4xl font-bold text-gray-900 flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-6 h-6 bg-yellow-100 text-yellow-800 rounded text-xs font-bold">#</span> Tags
+                <div class="p-2 bg-yellow-50 text-yellow-600 rounded-lg"><i class="ph-duotone ph-hash text-2xl"></i></div> Tags
             </h1>
             <p class="text-gray-600 mt-2">Parcourez et gérez les tags pour une classification flexible</p>
         </div>
         @if(auth()->user()->isContributor() || auth()->user()->isAdmin())
-            <a href="{{ route('tags.create') }}" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition font-semibold whitespace-nowrap">
-                <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-indigo-600 rounded text-xs font-bold mr-1">+</span>Nouveau Tag
+            <a href="{{ route('tags.create') }}" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition font-semibold whitespace-nowrap flex items-center gap-2">
+                <i class="ph-bold ph-plus text-lg"></i>Nouveau Tag
             </a>
         @endif
     </div>

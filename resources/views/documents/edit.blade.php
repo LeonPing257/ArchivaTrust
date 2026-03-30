@@ -7,7 +7,7 @@
     <!-- En-tête -->
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-5 h-5 bg-amber-100 text-amber-700 rounded text-xs font-bold">✏️</span> Éditer le Document
+            <div class="p-2 bg-yellow-50 text-yellow-600 rounded-lg"><i class="ph-bold ph-pencil text-xl"></i></div> Éditer le Document
         </h1>
         <p class="text-gray-600 mt-2">{{ $document->title }}</p>
     </div>
@@ -21,7 +21,7 @@
             <!-- Titre -->
             <div>
                 <label for="title" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">T</span> Titre <span class="text-red-500">*</span>
+                    <i class="ph-bold ph-text text-base text-indigo-600 mr-2 align-text-bottom"></i>Titre <span class="text-red-500">*</span>
                 </label>
                 <input type="text" id="title" name="title"
                     value="{{ old('title', $document->title) }}"
@@ -35,7 +35,7 @@
             <!-- Description -->
             <div>
                 <label for="description" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">D</span> Description
+                    <i class="ph-bold ph-note-blank text-base text-indigo-600 mr-2 align-text-bottom"></i>Description
                 </label>
                 <textarea id="description" name="description" rows="4"
                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent @error('description') border-red-500 @enderror">{{ old('description', $document->description) }}</textarea>
@@ -47,7 +47,7 @@
             <!-- Catégorie -->
             <div>
                 <label for="category_id" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-amber-100 text-amber-700 rounded text-xs font-bold mr-1">📂</span> Catégorie <span class="text-red-500">*</span>
+                    <i class="ph-bold ph-folder text-base text-amber-600 mr-2 align-text-bottom"></i>Catégorie <span class="text-red-500">*</span>
                 </label>
                 <select id="category_id" name="category_id" 
                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent @error('category_id') border-red-500 @enderror"
@@ -67,7 +67,7 @@
             <!-- Tags -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-yellow-100 text-yellow-700 rounded text-xs font-bold mr-1">#</span> Tags
+                    <i class="ph-bold ph-hash text-base text-yellow-600 mr-2 align-text-bottom"></i>Tags
                 </label>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
                     @foreach($tags as $tag)

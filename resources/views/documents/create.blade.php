@@ -3,11 +3,12 @@
 @section('title', 'Nouveau Document')
 
 @section('content')
+
 <div class="max-w-2xl mx-auto">
     <!-- En-tête -->
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-700 rounded text-xs font-bold">+</span> Créer un Nouveau Document
+            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i class="ph-bold ph-plus text-xl"></i></div> Créer un Nouveau Document
         </h1>
         <p class="text-gray-600 mt-2">Archivez un nouveau document dans la base de données</p>
     </div>
@@ -20,7 +21,7 @@
             <!-- Titre -->
             <div>
                 <label for="title" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">T</span> Titre du Document <span class="text-red-500">*</span>
+                    <i class="ph-bold ph-text text-base text-indigo-600 mr-2 align-text-bottom"></i>Titre du Document <span class="text-red-500">*</span>
                 </label>
                 <input type="text" id="title" name="title" placeholder="Ex: Rapport mensuel janvier 2024"
                     value="{{ old('title') }}"
@@ -34,7 +35,7 @@
             <!-- Description -->
             <div>
                 <label for="description" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">D</span> Description
+                    <i class="ph-bold ph-note-blank text-base text-indigo-600 mr-2 align-text-bottom"></i>Description
                 </label>
                 <textarea id="description" name="description" rows="4" 
                     placeholder="Décrivez le contenu et la pertinence du document..."
@@ -48,7 +49,7 @@
             <!-- Fichier -->
             <div>
                 <label for="file" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">📎</span> Fichier <span class="text-red-500">*</span>
+                    <i class="ph-bold ph-paperclip text-base text-indigo-600 mr-2 align-text-bottom"></i>Fichier <span class="text-red-500">*</span>
                 </label>
                 <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-indigo-500 transition"
                     id="dropZone">
@@ -57,7 +58,7 @@
                         accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.zip"
                         required>
                     <div class="text-gray-600">
-                        <p class="text-2xl mb-2">📁</p>
+                        <p class="text-3xl mb-2"><i class="ph-duotone ph-folder text-indigo-400"></i></p>
                         <p class="font-medium">Glissez et déposez votre fichier ici</p>
                         <p class="text-xs text-gray-500 mt-1">ou cliquez pour parcourir</p>
                         <p class="text-xs text-gray-400 mt-2">Formats acceptés: PDF, Word, Excel, PowerPoint, Images, ZIP</p>
@@ -73,7 +74,7 @@
             <!-- Catégorie -->
             <div>
                 <label for="category_id" class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-amber-100 text-amber-700 rounded text-xs font-bold mr-1">📂</span> Catégorie <span class="text-red-500">*</span>
+                    <i class="ph-bold ph-folder text-base text-amber-600 mr-2 align-text-bottom"></i>Catégorie <span class="text-red-500">*</span>
                 </label>
                 <select id="category_id" name="category_id" 
                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent @error('category_id') border-red-500 @enderror"
@@ -93,7 +94,7 @@
             <!-- Tags -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-yellow-100 text-yellow-700 rounded text-xs font-bold mr-1">#</span> Tags (Optionnel)
+                    <i class="ph-bold ph-hash text-base text-yellow-600 mr-2 align-text-bottom"></i>Tags (Optionnel)
                 </label>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
                     @foreach($tags as $tag)
@@ -124,10 +125,10 @@
             <!-- Boutons -->
             <div class="flex gap-3 pt-6 border-t">
                 <button type="submit" class="flex-1 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">
-                    ✅ Créer le Document
+                     Créer le Document
                 </button>
                 <a href="{{ route('documents.index') }}" class="flex-1 bg-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-400 transition font-semibold text-center">
-                    ❌ Annuler
+                     Annuler
                 </a>
             </div>
         </form>

@@ -24,9 +24,9 @@
 
         <!-- Meta-information -->
         <div class="border-t pt-3 mb-3 text-xs text-gray-500 space-y-1">
-            <p><span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">F</span>{{ strtoupper($document->file_type) }} • {{ number_format($document->file_size / 1024, 0) }} KB</p>
-            <p>👤 Par <strong>{{ $document->user->name }}</strong></p>
-            <p><span class="inline-flex items-center justify-center w-4 h-4 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-1">D</span>{{ $document->created_at->diffForHumans() }}</p>
+            <p class="flex items-center gap-1"><i class="ph-bold ph-file text-gray-600"></i>{{ strtoupper($document->file_type) }} • {{ number_format($document->file_size / 1024, 0) }} KB</p>
+            <p class="flex items-center gap-1"><i class="ph-bold ph-user text-gray-600"></i>Par <strong>{{ $document->user->name }}</strong></p>
+            <p class="flex items-center gap-1"><i class="ph-bold ph-calendar text-gray-600"></i>{{ $document->created_at->diffForHumans() }}</p>
         </div>
 
         <!-- Tags -->
@@ -45,8 +45,8 @@
 
         <!-- Statistiques -->
         <div class="flex gap-2 text-xs text-gray-500 mb-3 border-t pt-2">
-            <span><span class="inline-flex items-center justify-center w-3 h-3 bg-green-100 text-green-700 rounded text-xs font-bold mr-1">👁️</span>{{ $document->view_count }}</span>
-            <span><span class="inline-flex items-center justify-center w-3 h-3 bg-blue-100 text-blue-700 rounded text-xs font-bold mr-1">⬇️</span>{{ $document->download_count }}</span>
+            <span class="flex items-center gap-1"><i class="ph-bold ph-eye text-green-600"></i>{{ $document->view_count }}</span>
+            <span class="flex items-center gap-1"><i class="ph-bold ph-download-simple text-blue-600"></i>{{ $document->download_count }}</span>
             @if($document->is_archived)
                 <span class="ml-auto badge badge-warning">Archivé</span>
             @endif
@@ -54,15 +54,15 @@
 
         <!-- Actions -->
         <div class="flex gap-2">
-            <a href="{{ route('documents.show', $document) }}" class="flex-1 bg-indigo-600 text-white text-center py-2 rounded text-sm font-medium hover:bg-indigo-700 transition">
-                Voir
+            <a href="{{ route('documents.show', $document) }}" class="flex-1 bg-indigo-600 text-white text-center py-2 rounded text-sm font-medium hover:bg-indigo-700 transition flex items-center justify-center gap-1">
+                <i class="ph-bold ph-eye text-lg"></i>Voir
             </a>
-            <a href="{{ route('documents.download', $document) }}" class="flex-1 bg-gray-200 text-gray-800 text-center py-2 rounded text-sm font-medium hover:bg-gray-300 transition">
-                <span class="inline-flex items-center justify-center w-3 h-3 bg-gray-700 text-gray-200 rounded text-xs font-bold mr-1">⬇️</span>Télécharger
+            <a href="{{ route('documents.download', $document) }}" class="flex-1 bg-gray-200 text-gray-800 text-center py-2 rounded text-sm font-medium hover:bg-gray-300 transition flex items-center justify-center gap-1">
+                <i class="ph-bold ph-download-simple text-lg"></i>Télécharger
             </a>
             @if(auth()->user()->can('update', $document))
-                <a href="{{ route('documents.edit', $document) }}" class="px-3 bg-yellow-100 text-yellow-800 rounded text-sm font-medium hover:bg-yellow-200 transition" title="Modifier">
-                    <span class="inline-flex items-center justify-center w-4 h-4">✏️</span>
+                <a href="{{ route('documents.edit', $document) }}" class="px-3 bg-yellow-100 text-yellow-800 rounded text-sm font-medium hover:bg-yellow-200 transition flex items-center justify-center" title="Modifier">
+                    <i class="ph-bold ph-pencil"></i>
                 </a>
             @endif
             @if(auth()->user()->can('delete', $document))
@@ -70,8 +70,8 @@
                     onsubmit="return confirm('Êtes-vous certain ?')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="px-3 bg-red-100 text-red-800 rounded text-sm font-medium hover:bg-red-200 transition" title="Supprimer">
-                        <span class="inline-flex items-center justify-center w-4 h-4">✗</span>
+                    <button type="submit" class="px-3 bg-red-100 text-red-800 rounded text-sm font-medium hover:bg-red-200 transition flex items-center justify-center" title="Supprimer">
+                        <i class="ph-bold ph-trash"></i>
                     </button>
                 </form>
             @endif

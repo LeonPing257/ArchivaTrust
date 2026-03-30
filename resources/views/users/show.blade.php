@@ -23,8 +23,8 @@
         </div>
         @if(auth()->user()->isAdmin() && auth()->user()->id !== $user->id)
             <div class="flex gap-2">
-                <a href="{{ route('users.edit-roles', $user) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition font-semibold">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-yellow-500 rounded text-xs font-bold mr-1">✏️</span>Rôles
+                <a href="{{ route('users.edit-roles', $user) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition font-semibold flex items-center gap-2">
+                    <i class="ph-bold ph-pencil text-lg"></i>Rôles
                 </a>
             </div>
         @endif
@@ -45,10 +45,10 @@
         <div class="bg-white rounded-lg shadow p-6">
             <p class="text-gray-600 text-sm font-medium">Authentification</p>
             @if($user->email_verified_at)
-                <p class="text-green-600 font-semibold mt-2"><span class="inline-flex items-center justify-center w-4 h-4 bg-green-600 text-green-100 rounded text-xs font-bold mr-1">✓</span>Vérifiée</p>
+                <p class="text-green-600 font-semibold mt-2 flex items-center gap-2"><i class="ph-bold ph-check-circle text-green-600"></i>Vérifiée</p>
                 <p class="text-xs text-gray-500 mt-1">{{ $user->email_verified_at->diffForHumans() }}</p>
             @else
-                <p class="text-yellow-600 font-semibold mt-2"><span class="inline-flex items-center justify-center w-4 h-4 bg-yellow-600 text-yellow-100 rounded text-xs font-bold mr-1">⚠️</span>Non vérifiée</p>
+                <p class="text-yellow-600 font-semibold mt-2 flex items-center gap-2"><i class="ph-bold ph-warning text-yellow-600"></i>Non vérifiée</p>
             @endif
         </div>
     </div>
@@ -57,7 +57,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Documents récents -->
         <div class="bg-white rounded-lg shadow p-6">
-            <h2 class="text-xl font-semibold text-gray-900 mb-4"><span class="inline-flex items-center justify-center w-5 h-5 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-2">D</span> Documents Créés</h2>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2"><i class="ph-bold ph-files text-indigo-600"></i> Documents Créés</h2>
             @if($documents->count() > 0)
                 <div class="space-y-3">
                     @foreach($documents as $doc)
@@ -77,7 +77,7 @@
 
         <!-- Métadonnées de compte -->
         <div class="bg-white rounded-lg shadow p-6">
-            <h2 class="text-xl font-semibold text-gray-900 mb-4"><span class="inline-flex items-center justify-center w-5 h-5 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-2">≡</span> Détails du Compte</h2>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2"><i class="ph-bold ph-info text-gray-600"></i> Détails du Compte</h2>
             <div class="space-y-3 text-sm">
                 <div>
                     <p class="text-gray-600">Inscrit le:</p>

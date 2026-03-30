@@ -6,7 +6,7 @@
 <div class="space-y-8">
     <!-- Breadcrumb -->
     <nav class="flex gap-2 text-sm text-gray-600 mb-4">
-        <a href="{{ route('tags.index') }}" class="hover:text-indigo-600">Tags</a>
+        <a href="{{ route('tags.index') }}" class="hover:text-indigo-600 flex items-center gap-1"><i class="ph-duotone ph-hash"></i>Tags</a>
         <span>/</span>
         <span class="text-gray-900 font-semibold">#{{ $tag->name }}</span>
     </nav>
@@ -27,8 +27,8 @@
         </div>
         @if(auth()->user()->can('update', $tag))
             <div class="flex gap-2">
-                <a href="{{ route('tags.edit', $tag) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition font-semibold">
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-yellow-500 rounded text-xs font-bold mr-1">✏️</span>Éditer
+                <a href="{{ route('tags.edit', $tag) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition font-semibold flex items-center gap-2">
+                    <i class="ph-bold ph-pencil text-lg"></i>Éditer
                 </a>
             </div>
         @endif
@@ -36,8 +36,8 @@
 
     <!-- Documents avec ce tag -->
     <div class="space-y-6">
-        <h2 class="text-2xl font-semibold text-gray-900">
-            <span class="inline-flex items-center justify-center w-6 h-6 bg-gray-300 text-gray-700 rounded text-xs font-bold mr-2">D</span> Documents avec ce tag
+        <h2 class="text-2xl font-semibold text-gray-900 flex items-center gap-2">
+            <i class="ph-bold ph-files text-indigo-600"></i> Documents avec ce tag
         </h2>
 
         @if($documents->count() > 0)
@@ -56,8 +56,8 @@
                 title="Aucun document avec ce tag"
                 message="Commencez à ajouter ce tag aux documents.">
                 @if(auth()->user()->isContributor() || auth()->user()->isAdmin())
-                    <a href="{{ route('documents.index') }}" class="mt-4 inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
-                        <span class="inline-flex items-center justify-center w-4 h-4 bg-white text-indigo-600 rounded text-xs font-bold mr-1">D</span>Parcourir les documents
+                    <a href="{{ route('documents.index') }}" class="mt-4 inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
+                        <i class="ph-bold ph-files"></i>Parcourir les documents
                     </a>
                 @endif
             </x-empty-state>
@@ -66,8 +66,8 @@
 
     <!-- Métadonnées -->
     <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
-        <h3 class="font-semibold text-gray-900 mb-3">
-            <span class="inline-flex items-center justify-center w-5 h-5 bg-gray-200 text-gray-700 rounded text-xs font-bold mr-2">ⓘ</span>
+        <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+            <i class="ph-bold ph-info text-gray-600"></i>
             Informations
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">

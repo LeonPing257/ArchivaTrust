@@ -5,7 +5,7 @@
             <!-- Logo & Brand -->
             <div class="flex items-center">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 shrink-0">
-                    <div class="text-2xl"></div>
+                    <div class="text-2xl"><img src="{{ asset('images/log4.png') }}" alt="Logo" class="h-12"></div>
                     <div class="hidden sm:block">
                         <p class="text-white font-bold text-lg">{{ config('app.name', 'Archives') }}</p>
                         <p class="text-indigo-100 text-xs">Système d'archivage</p>
@@ -16,27 +16,27 @@
             <!-- Navigation Links -->
             <div class="hidden md:flex md:items-center md:space-x-1">
                 <a href="{{ route('dashboard') }}" 
-                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition @if(request()->routeIs('dashboard')) bg-indigo-700 text-white @endif">
-                <span class="hidden sm:inline">Dashboard</span>
-                <span class="sm:hidden">📈</span>
+                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition flex items-center gap-2 @if(request()->routeIs('dashboard')) bg-indigo-700 text-white @endif">
+                    <i class="ph-bold ph-squares-four text-lg"></i>
+                    <span class="hidden sm:inline">Dashboard</span>
                 </a>
                 <a href="{{ route('documents.index') }}" 
-                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition @if(request()->routeIs('documents.*')) bg-indigo-700 text-white @endif">
-                     Documents
+                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition flex items-center gap-2 @if(request()->routeIs('documents.*')) bg-indigo-700 text-white @endif">
+                     <i class="ph-bold ph-files text-lg"></i> Documents
                 </a>
                 <a href="{{ route('categories.index') }}" 
-                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition @if(request()->routeIs('categories.*')) bg-indigo-700 text-white @endif">
-                     Catégories
+                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition flex items-center gap-2 @if(request()->routeIs('categories.*')) bg-indigo-700 text-white @endif">
+                    <i class="ph-bold ph-folders text-lg"></i> Catégories
                 </a>
                 <a href="{{ route('tags.index') }}" 
-                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition @if(request()->routeIs('tags.*')) bg-indigo-700 text-white @endif">
-                    # Tags
+                    class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition flex items-center gap-2 @if(request()->routeIs('tags.*')) bg-indigo-700 text-white @endif">
+                    <i class="ph-bold ph-hash text-lg"></i> Tags
                 </a>
 
                 @if(auth()->user()->isAdmin())
                     <a href="{{ route('users.index') }}" 
-                        class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition @if(request()->routeIs('users.*')) bg-indigo-700 text-white @endif">
-                         Utilisateurs
+                        class="text-indigo-100 hover:text-white px-3 py-2 text-sm font-medium transition flex items-center gap-2 @if(request()->routeIs('users.*')) bg-indigo-700 text-white @endif">
+                        <i class="ph-bold ph-users text-lg"></i> Utilisateurs
                     </a>
                 @endif
             </div>
@@ -73,7 +73,7 @@
                         @if(auth()->user()->isAdmin() || auth()->user()->isContributor())
                             <hr class="my-1">
                             <x-dropdown-link :href="route('documents.create')">
-                                ➕ Nouveau document
+                                Ajouter un nouveau document
                             </x-dropdown-link>
                         @endif
 
@@ -140,7 +140,7 @@
             <form method="POST" action="{{ route('logout') }}" class="mt-2">
                 @csrf
                 <button type="submit" class="text-indigo-100 hover:text-white hover:bg-indigo-600 block w-full text-left px-3 py-2 rounded-md text-base font-medium">
-                    🚪 Déconnexion
+                     Déconnexion
                 </button>
             </form>
         </div>

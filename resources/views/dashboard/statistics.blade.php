@@ -18,17 +18,17 @@
         <x-stat-card 
             title="Total des Accès" 
             :value="$totalAccesses" 
-            icon="👁️"
+            icon=""
             color="indigo" />
         <x-stat-card 
             title="Téléchargements" 
             :value="$totalDownloads" 
-            icon="⬇️"
+            icon="⬇"
             color="blue" />
         <x-stat-card 
             title="Consultations" 
             :value="$totalViews" 
-            icon="👀"
+            icon=""
             color="green" />
     </div>
 

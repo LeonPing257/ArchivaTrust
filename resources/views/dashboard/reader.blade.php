@@ -7,15 +7,15 @@
     <!-- En-tête -->
     <div class="mb-8">
         <h1 class="text-4xl font-bold text-gray-900 flex items-center gap-3">
-            <span class="inline-flex items-center justify-center px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-bold">Lecteur</span> Dashboard Lecteur
+            <span class="inline-flex items-center justify-center px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-bold"><i class="ph-bold ph-book text-sm"></i> Lecteur</span> Dashboard Lecteur
         </h1>
         <p class="text-gray-600 mt-2">Bienvenue {{ auth()->user()->name }}, consulter et télécharger des documents</p>
     </div>
 
     <!-- Messages d'aide -->
-    <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-6">
-        <p class="text-indigo-900 text-sm">
-            <span class="inline-flex items-center justify-center w-4 h-4 bg-indigo-300 text-indigo-900 rounded text-xs font-bold mr-2">📌</span>Vous êtes en mode lecture. Vous pouvez consulter et télécharger des documents partagés avec vous.
+    <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-6 flex items-start gap-3">
+        <i class="ph-duotone ph-info text-indigo-600 text-xl shrink-0 mt-0.5"></i>
+        <p class="text-indigo-900 text-sm">Vous êtes en mode lecture. Vous pouvez consulter et télécharger des documents partagés avec vous.
         </p>
     </div>
 
@@ -23,7 +23,7 @@
     <div class="space-y-6">
         <!-- Documents récents -->
         <div class="bg-white rounded-lg shadow p-6">
-            <h2 class="text-2xl font-semibold text-gray-900 mb-6"><span class="inline-flex items-center justify-center w-6 h-6 bg-indigo-100 text-indigo-700 rounded text-xs font-bold mr-2">📚</span>Documents Récents</h2>
+            <h2 class="text-2xl font-semibold text-gray-900 mb-6 flex items-center gap-2"><i class="ph-bold ph-book-bookmark text-indigo-600"></i>Documents Récents</h2>
 
             @if($stats['recentDocuments']->count() > 0)
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -44,9 +44,7 @@
 
         <!-- Documents populaires -->
         <div class="bg-white rounded-lg shadow p-6">
-            <h2 class="text-2xl font-semibold text-gray-900 mb-6">
-            <span class="inline-flex items-center justify-center w-6 h-6 bg-amber-100 text-amber-800 rounded text-xs font-bold mr-2">★</span>
-            </h2>
+            <h2 class="text-2xl font-semibold text-gray-900 mb-6 flex items-center gap-2"><i class="ph-bold ph-lightning-bolt text-amber-600"></i>Documents Populaires</h2>
 
             @if($stats['mostPopular']->count() > 0)
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -62,7 +60,7 @@
 
     <!-- Historique d'accès personnels -->
     <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-6"><span class="inline-flex items-center justify-center w-6 h-6 bg-indigo-100 text-indigo-700 rounded text-xs font-bold mr-2">≡</span>Votre Historique d'Accès</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 mb-6 flex items-center gap-2"><i class="ph-bold ph-clock-counter-clockwise text-rose-600"></i>Votre Historique d'Accès</h2>
 
         @if($stats['recentAccess']->count() > 0)
             <div class="overflow-x-auto">
